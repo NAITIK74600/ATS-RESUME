@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Builder — ResumeATS Pro</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/builder.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body class="builder-page">
+
+<!-- ======================== ONBOARDING WIZARD ======================== -->
+<div class="wizard-overlay" id="wizardOverlay">
+  <div class="wizard-modal">
+    <div class="wizard-progress">
+      <div class="wizard-step-indicator active" data-step="1">1</div>
+      <div class="wizard-line"></div>
+      <div class="wizard-step-indicator" data-step="2">2</div>
+      <div class="wizard-line"></div>
+      <div class="wizard-step-indicator" data-step="3">3</div>
+    </div>
+
+    <!-- STEP 1: Template -->
+    <div class="wizard-step" id="wizStep1">
+      <h2>Welcome! Pick a Template</h2>
+      <p>You can change this anytime inside the builder.</p>
+      <div class="wizard-templates">
+        <div class="wiz-tpl selected" data-tpl="modern">
+          <div class="wiz-tpl-preview modern-mini"></div>
+          <span>Modern</span><i class="fas fa-check wiz-check"></i>
+        </div>
+        <div class="wiz-tpl" data-tpl="professional">
+          <div class="wiz-tpl-preview professional-mini"></div>
+          <span>Professional</span><i class="fas fa-check wiz-check"></i>
+        </div>
+        <div class="wiz-tpl" data-tpl="minimal">
+          <div class="wiz-tpl-preview minimal-mini"></div>
+          <span>Minimal</span><i class="fas fa-check wiz-check"></i>
+        </div>
+        <div class="wiz-tpl" data-tpl="executive">
+          <div class="wiz-tpl-preview executive-mini"></div>
+          <span>Executive</span><i class="fas fa-check wiz-check"></i>
+        </div>
+        <div class="wiz-tpl" data-tpl="creative">
+          <div class="wiz-tpl-preview creative-mini"></div>
+          <span>Creative</span><i class="fas fa-check wiz-check"></i>
+        </div>
+        <div class="wiz-tpl" data-tpl="classic">
+          <div class="wiz-tpl-preview classic-mini"></div>
+          <span>Classic</span><i class="fas fa-check wiz-check"></i>
+        </div>
+        <div class="wiz-tpl" data-tpl="tech">
+          <div class="wiz-tpl-preview tech-mini"></div>
+          <span>Tech / Dark</span><i class="fas fa-check wiz-check"></i>
+        </div>
+        <div class="wiz-tpl" data-tpl="academic">
+          <div class="wiz-tpl-preview academic-mini"></div>
+          <span>Academic</span><i class="fas fa-check wiz-check"></i>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="wizardNext(2)">Continue <i class="fas fa-arrow-right"></i></button>
+    </div>
+
+    <!-- STEP 2: Role -->
+    <div class="wizard-step hidden" id="wizStep2">
+      <h2>What's your career level?</h2>
+      <p>We'll pre-fill helpful examples based on your experience.</p>
+      <div class="wizard-choices">
+        <div class="wiz-choice" data-level="student" onclick="selectLevel(this)"><i class="fas fa-graduation-cap"></i><span>Student / Fresh Graduate</span></div>
+        <div class="wiz-choice" data-level="junior" onclick="selectLevel(this)"><i class="fas fa-seedling"></i><span>Junior (0–3 years)</span></div>
+        <div class="wiz-choice" data-level="mid" onclick="selectLevel(this)"><i class="fas fa-briefcase"></i><span>Mid-Level (3–7 years)</span></div>
+        <div class="wiz-choice" data-level="senior" onclick="selectLevel(this)"><i class="fas fa-trophy"></i><span>Senior / Lead (7+ years)</span></div>
+        <div class="wiz-choice" data-level="exec" onclick="selectLevel(this)"><i class="fas fa-crown"></i><span>Executive / C-Level</span></div>
+      </div>
+      <div class="wizard-nav">
+        <button class="btn btn-outline" onclick="wizardNext(1)"><i class="fas fa-arrow-left"></i> Back</button>
+        <button class="btn btn-primary" onclick="wizardNext(3)">Continue <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Start -->
+    <div class="wizard-step hidden" id="wizStep3">
+      <div class="wiz-success-icon"><i class="fas fa-check-circle"></i></div>
+      <h2>You're all set!</h2>
+      <p>Your resume template is ready. Fill in your details — it takes under 10 minutes.</p>
+      <div class="wiz-tips">
+        <div class="wiz-tip"><i class="fas fa-save"></i> Auto-saves as you type</div>
+        <div class="wiz-tip"><i class="fas fa-eye"></i> Live preview on the right</div>
+        <div class="wiz-tip"><i class="fas fa-robot"></i> ATS score checker included</div>
+      </div>
+      <div class="wizard-nav">
+        <button class="btn btn-outline" onclick="wizardNext(2)"><i class="fas fa-arrow-left"></i> Back</button>
+        <button class="btn btn-primary" onclick="startBuilder()">Start Building <i class="fas fa-rocket"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== BUILDER TOP BAR ======================== -->
+<div class="builder-topbar">
+  <a href="index.html" class="nav-logo builder-logo">
+    <span class="logo-icon"><i class="fas fa-file-alt"></i></span>
+    <span class="logo-text">ResumeATS <span class="logo-pro">Pro</span></span>
+  </a>
+  <button class="tb-btn tb-darkmode" id="darkModeToggle" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+    <i class="fas fa-moon" id="darkModeIcon"></i>
+  </button>
+
+  <div class="topbar-center">
+    <div class="resume-name-editor">
+      <input type="text" id="resumeName" value="My Resume" class="resume-name-input" />
+      <i class="fas fa-pencil-alt resume-name-edit-icon"></i>
+    </div>
+    <div class="autosave-indicator" id="autosaveIndicator">
+      <i class="fas fa-check-circle"></i> <span>Saved</span>
+    </div>
+  </div>
+
+  <div class="topbar-actions">
+    <button class="tb-btn tb-ai" onclick="openAIModal()">
+      <i class="fas fa-magic"></i>
+      <span>AI Generate</span>
+    </button>
+    <button class="tb-btn tb-import" onclick="openImportModal()">
+      <i class="fas fa-cloud-download-alt"></i>
+      <span>Auto Import</span>
+    </button>
+    <button class="tb-btn tb-coverletter" onclick="openCoverLetterModal()">
+      <i class="fas fa-envelope-open-text"></i>
+      <span>Cover Letter</span>
+    </button>
+    <button class="tb-btn tb-analytics" onclick="openAnalyticsModal()">
+      <i class="fas fa-chart-bar"></i>
+      <span>Analytics</span>
+    </button>
+    <button class="tb-btn tb-slots" onclick="openSlotsModal()">
+      <i class="fas fa-layer-group"></i>
+      <span>My Resumes</span>
+    </button>
+    <button class="tb-btn" id="atsScoreBtnTop" onclick="openATSModal()">
+      <i class="fas fa-robot"></i>
+      <span>ATS Score</span>
+      <div class="ats-score-badge" id="atsScoreBadge">—</div>
+    </button>
+    <button class="tb-btn" onclick="togglePreviewMode()">
+      <i class="fas fa-eye" id="previewToggleIcon"></i>
+      <span id="previewToggleText">Preview</span>
+    </button>
+    <button class="tb-btn" onclick="openExportModal()">
+      <i class="fas fa-download"></i>
+      <span>Export</span>
+    </button>
+    <button class="tb-btn tb-primary" onclick="openExportModal()">
+      <i class="fas fa-file-pdf"></i> Download PDF
+    </button>
+  </div>
+</div>
+
+<!-- ======================== BUILDER LAYOUT ======================== -->
+<div class="builder-layout">
+
+  <!-- LEFT: SECTION NAV + FORMS -->
+  <div class="builder-left" id="builderLeft">
+
+    <!-- SECTION NAVIGATION -->
+    <div class="section-nav">
+      <div class="section-nav-header">
+        <span>Sections</span>
+        <button class="add-section-btn" onclick="openAddSection()"><i class="fas fa-plus"></i></button>
+      </div>
+      <ul class="section-list" id="sectionList">
+        <li class="section-item active" data-section="personal" onclick="switchSection('personal')">
+          <i class="fas fa-user"></i> Personal Info
+        </li>
+        <li class="section-item" data-section="summary" onclick="switchSection('summary')">
+          <i class="fas fa-align-left"></i> Summary
+        </li>
+        <li class="section-item" data-section="experience" onclick="switchSection('experience')">
+          <i class="fas fa-briefcase"></i> Experience
+        </li>
+        <li class="section-item" data-section="education" onclick="switchSection('education')">
+          <i class="fas fa-graduation-cap"></i> Education
+        </li>
+        <li class="section-item" data-section="skills" onclick="switchSection('skills')">
+          <i class="fas fa-code"></i> Skills
+        </li>
+        <li class="section-item" data-section="projects" onclick="switchSection('projects')">
+          <i class="fas fa-project-diagram"></i> Projects
+        </li>
+        <li class="section-item" data-section="certifications" onclick="switchSection('certifications')">
+          <i class="fas fa-certificate"></i> Certifications
+        </li>
+        <li class="section-item" data-section="languages" onclick="switchSection('languages')">
+          <i class="fas fa-globe"></i> Languages
+        </li>
+        <li class="section-item" data-section="awards" onclick="switchSection('awards')">
+          <i class="fas fa-trophy"></i> Awards
+        </li>
+        <li class="section-item" data-section="volunteer" onclick="switchSection('volunteer')">
+          <i class="fas fa-hands-helping"></i> Volunteer
+        </li>
+      </ul>
+
+      <!-- TEMPLATE SWITCHER -->
+      <div class="template-switcher">
+        <div class="ts-label"><i class="fas fa-palette"></i> Template</div>
+        <div class="ts-options">
+          <button class="ts-option active" data-tpl="modern" onclick="switchTemplate('modern')">Modern</button>
+          <button class="ts-option" data-tpl="professional" onclick="switchTemplate('professional')">Professional</button>
+          <button class="ts-option" data-tpl="minimal" onclick="switchTemplate('minimal')">Minimal</button>
+          <button class="ts-option" data-tpl="executive" onclick="switchTemplate('executive')">Executive</button>
+          <button class="ts-option" data-tpl="creative" onclick="switchTemplate('creative')">Creative</button>
+          <button class="ts-option" data-tpl="classic" onclick="switchTemplate('classic')">Classic</button>
+          <button class="ts-option" data-tpl="tech" onclick="switchTemplate('tech')">Tech Dark</button>
+          <button class="ts-option" data-tpl="academic" onclick="switchTemplate('academic')">Academic</button>
+        </div>
+      </div>
+
+      <!-- COLOR ACCENT -->
+      <div class="color-picker-section">
+        <div class="ts-label"><i class="fas fa-tint"></i> Accent Color</div>
+        <div class="color-swatches" id="colorSwatches">
+          <div class="swatch active" data-color="#2563eb" style="background:#2563eb" onclick="setAccentColor(this)"></div>
+          <div class="swatch" data-color="#7c3aed" style="background:#7c3aed" onclick="setAccentColor(this)"></div>
+          <div class="swatch" data-color="#dc2626" style="background:#dc2626" onclick="setAccentColor(this)"></div>
+          <div class="swatch" data-color="#16a34a" style="background:#16a34a" onclick="setAccentColor(this)"></div>
+          <div class="swatch" data-color="#0891b2" style="background:#0891b2" onclick="setAccentColor(this)"></div>
+          <div class="swatch" data-color="#d97706" style="background:#d97706" onclick="setAccentColor(this)"></div>
+          <div class="swatch" data-color="#1e293b" style="background:#1e293b" onclick="setAccentColor(this)"></div>
+        </div>
+      </div>
+
+      <!-- FONT SIZE -->
+      <div class="font-size-section">
+        <div class="ts-label"><i class="fas fa-text-height"></i> Font Size</div>
+        <div class="font-size-controls">
+          <button onclick="changeFontSize(-1)">A-</button>
+          <span id="fontSizeDisplay">Medium</span>
+          <button onclick="changeFontSize(1)">A+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM PANEL -->
+    <div class="form-panel">
+
+      <!-- PERSONAL INFO -->
+      <div class="form-section active" id="form-personal">
+        <div class="form-section-header">
+          <h3><i class="fas fa-user"></i> Personal Information</h3>
+          <div class="progress-ring-small"><span id="personalProgress">0%</span></div>
+        </div>
+        <div class="form-grid two-col">
+          <div class="form-group">
+            <label>First Name <span class="req">*</span></label>
+            <input type="text" id="firstName" placeholder="John" oninput="updateResume()" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>Last Name <span class="req">*</span></label>
+            <input type="text" id="lastName" placeholder="Doe" oninput="updateResume()" class="form-input" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Professional Title <span class="req">*</span></label>
+          <input type="text" id="jobTitle" placeholder="e.g. Senior Software Engineer" oninput="updateResume()" class="form-input" />
+        </div>
+        <div class="form-grid two-col">
+          <div class="form-group">
+            <label>Email <span class="req">*</span></label>
+            <input type="email" id="email" placeholder="john@example.com" oninput="updateResume()" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>Phone <span class="req">*</span></label>
+            <input type="tel" id="phone" placeholder="+1 (555) 000-0000" oninput="updateResume()" class="form-input" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Location</label>
+          <input type="text" id="location" placeholder="City, State, Country" oninput="updateResume()" class="form-input" />
+        </div>
+        <div class="form-grid two-col">
+          <div class="form-group">
+            <label>LinkedIn URL</label>
+            <input type="url" id="linkedin" placeholder="linkedin.com/in/johndoe" oninput="updateResume()" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>GitHub / Portfolio</label>
+            <input type="url" id="github" placeholder="github.com/johndoe" oninput="updateResume()" class="form-input" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Website</label>
+          <input type="url" id="website" placeholder="www.johndoe.com" oninput="updateResume()" class="form-input" />
+        </div>
+        <div class="form-tip">
+          <i class="fas fa-lightbulb"></i> ATS Tip: Always include email and phone. LinkedIn URL is increasingly expected.
+        </div>
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="form-section" id="form-summary">
+        <div class="form-section-header">
+          <h3><i class="fas fa-align-left"></i> Professional Summary</h3>
+        </div>
+        <div class="form-group">
+          <label>Summary <span class="char-counter" id="summaryCounter">0 / 400</span></label>
+          <textarea id="summary" rows="6" placeholder="Write 3–4 sentences summarizing your experience, key skills, and career goals. Keep it ATS-friendly — use keywords from the job description." class="form-input" oninput="updateResume();countChars(this,'summaryCounter',400)" maxlength="400"></textarea>
+        </div>
+        <div class="bullet-suggestions">
+          <div class="bs-label"><i class="fas fa-magic"></i> Starter Phrases</div>
+          <div class="bs-chips" id="summarySuggestions">
+            <span class="bs-chip" onclick="insertPhrase('summary','Results-driven professional with')">Results-driven professional with</span>
+            <span class="bs-chip" onclick="insertPhrase('summary','Experienced in leading cross-functional')">Experienced in leading cross-functional</span>
+            <span class="bs-chip" onclick="insertPhrase('summary','Proven track record of')">Proven track record of</span>
+            <span class="bs-chip" onclick="insertPhrase('summary','Passionate about building scalable')">Passionate about building scalable</span>
+          </div>
+        </div>
+        <div class="form-tip">
+          <i class="fas fa-lightbulb"></i> ATS Tip: Mirror exact keywords from the job posting. 3–4 concise sentences are ideal.
+        </div>
+      </div>
+
+      <!-- EXPERIENCE -->
+      <div class="form-section" id="form-experience">
+        <div class="form-section-header">
+          <h3><i class="fas fa-briefcase"></i> Work Experience</h3>
+        </div>
+        <div id="experienceList"></div>
+        <button class="add-item-btn" onclick="addExperience()">
+          <i class="fas fa-plus-circle"></i> Add Work Experience
+        </button>
+        <div class="form-tip">
+          <i class="fas fa-lightbulb"></i> ATS Tip: List most recent first. Use action verbs and quantify achievements (e.g., "increased sales by 30%").
+        </div>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="form-section" id="form-education">
+        <div class="form-section-header">
+          <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+        </div>
+        <div id="educationList"></div>
+        <button class="add-item-btn" onclick="addEducation()">
+          <i class="fas fa-plus-circle"></i> Add Education
+        </button>
+        <div class="form-tip">
+          <i class="fas fa-lightbulb"></i> ATS Tip: Include GPA only if 3.5+. List relevant coursework if you're a recent grad.
+        </div>
+      </div>
+
+      <!-- SKILLS -->
+      <div class="form-section" id="form-skills">
+        <div class="form-section-header">
+          <h3><i class="fas fa-code"></i> Skills</h3>
+        </div>
+        <div class="skills-input-area">
+          <label>Add a Skill</label>
+          <div class="skill-input-row">
+            <input type="text" id="skillInput" placeholder="e.g. Python, React, Project Management" class="form-input" onkeydown="handleSkillInput(event)" />
+            <button class="btn btn-primary" onclick="addSkill()">Add</button>
+          </div>
+          <div class="skill-tags" id="skillTags"></div>
+        </div>
+        <div class="skill-categories">
+          <div class="sc-label">Quick Add by Category:</div>
+          <div class="sc-tabs">
+            <button class="sc-tab active" onclick="loadSkillCategory('tech',this)">Tech</button>
+            <button class="sc-tab" onclick="loadSkillCategory('soft',this)">Soft Skills</button>
+            <button class="sc-tab" onclick="loadSkillCategory('tools',this)">Tools</button>
+            <button class="sc-tab" onclick="loadSkillCategory('management',this)">Management</button>
+          </div>
+          <div class="sc-suggestions" id="scSuggestions"></div>
+        </div>
+        <div class="form-tip">
+          <i class="fas fa-lightbulb"></i> ATS Tip: List skills as plain text tags. Avoid rating bars (ATS can't read graphics). Mirror exact skill names from job postings.
+        </div>
+      </div>
+
+      <!-- PROJECTS -->
+      <div class="form-section" id="form-projects">
+        <div class="form-section-header">
+          <h3><i class="fas fa-project-diagram"></i> Projects</h3>
+        </div>
+        <div id="projectsList"></div>
+        <button class="add-item-btn" onclick="addProject()">
+          <i class="fas fa-plus-circle"></i> Add Project
+        </button>
+        <div class="form-tip">
+          <i class="fas fa-lightbulb"></i> ATS Tip: Include the tech stack, your role, and measurable outcomes. Link to GitHub if possible.
+        </div>
+      </div>
+
+      <!-- CERTIFICATIONS -->
+      <div class="form-section" id="form-certifications">
+        <div class="form-section-header">
+          <h3><i class="fas fa-certificate"></i> Certifications</h3>
+        </div>
+        <div id="certificationsList"></div>
+        <button class="add-item-btn" onclick="addCertification()">
+          <i class="fas fa-plus-circle"></i> Add Certification
+        </button>
+      </div>
+
+      <!-- LANGUAGES -->
+      <div class="form-section" id="form-languages">
+        <div class="form-section-header">
+          <h3><i class="fas fa-globe"></i> Languages</h3>
+        </div>
+        <div id="languagesList"></div>
+        <button class="add-item-btn" onclick="addLanguage()">
+          <i class="fas fa-plus-circle"></i> Add Language
+        </button>
+      </div>
+
+      <!-- AWARDS -->
+      <div class="form-section" id="form-awards">
+        <div class="form-section-header">
+          <h3><i class="fas fa-trophy"></i> Awards & Achievements</h3>
+        </div>
+        <div id="awardsList"></div>
+        <button class="add-item-btn" onclick="addAward()">
+          <i class="fas fa-plus-circle"></i> Add Award
+        </button>
+      </div>
+
+      <!-- VOLUNTEER -->
+      <div class="form-section" id="form-volunteer">
+        <div class="form-section-header">
+          <h3><i class="fas fa-hands-helping"></i> Volunteer Experience</h3>
+        </div>
+        <div id="volunteerList"></div>
+        <button class="add-item-btn" onclick="addVolunteer()">
+          <i class="fas fa-plus-circle"></i> Add Volunteer Work
+        </button>
+      </div>
+
+    </div><!-- /form-panel -->
+  </div><!-- /builder-left -->
+
+  <!-- RIGHT: LIVE PREVIEW -->
+  <div class="builder-right" id="builderRight">
+    <div class="preview-toolbar">
+      <span class="preview-label"><i class="fas fa-eye"></i> Live Preview</span>
+      <div class="preview-zoom">
+        <button onclick="zoomPreview(-10)"><i class="fas fa-search-minus"></i></button>
+        <span id="zoomLevel">100%</span>
+        <button onclick="zoomPreview(10)"><i class="fas fa-search-plus"></i></button>
+      </div>
+      <button class="btn btn-sm" onclick="openExportModal()"><i class="fas fa-download"></i> Export</button>
+    </div>
+
+    <div class="preview-container" id="previewContainer">
+      <div class="resume-paper" id="resumePaper">
+        <!-- Resume content renders here via JS -->
+      </div>
+    </div>
+
+    <!-- QUALITY CHECKS PANEL -->
+    <div class="quality-checks" id="qualityChecks">
+      <div class="qc-header"><i class="fas fa-clipboard-check"></i> Quality Checks</div>
+      <div id="qualityChecksList"></div>
+    </div>
+  </div>
+
+</div><!-- /builder-layout -->
+
+<!-- ======================== ATS CHECKER MODAL ======================== -->
+<div class="modal-overlay" id="atsModal">
+  <div class="modal ats-modal">
+    <div class="modal-header">
+      <h2><i class="fas fa-robot"></i> ATS Score Checker</h2>
+      <button class="modal-close" onclick="closeModal('atsModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="ats-jd-section">
+        <label><strong>Paste the Job Description</strong></label>
+        <textarea id="jobDescriptionInput" rows="8" placeholder="Paste the full job description here..." class="form-input"></textarea>
+        <button class="btn btn-primary" onclick="runATSCheck()"><i class="fas fa-search"></i> Analyze My Resume</button>
+      </div>
+      <div class="ats-results hidden" id="atsResults">
+        <div class="ats-overall">
+          <div class="ats-circle-score">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="10"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#22c55e" stroke-width="10" stroke-linecap="round"
+                stroke-dasharray="314" stroke-dashoffset="50" id="atsCircle" class="ats-circle-progress"/>
+            </svg>
+            <div class="ats-circle-text"><span id="atsScoreValue">0</span><small>/ 100</small></div>
+          </div>
+          <div class="ats-overall-info">
+            <div class="ats-grade" id="atsGrade">Excellent</div>
+            <div class="ats-grade-desc" id="atsGradeDesc">Your resume is highly optimized for ATS systems.</div>
+          </div>
+        </div>
+        <div class="ats-tabs">
+          <button class="ats-tab active" onclick="switchATSTab('keywords',this)">Keywords</button>
+          <button class="ats-tab" onclick="switchATSTab('missing',this)">Missing</button>
+          <button class="ats-tab" onclick="switchATSTab('structure',this)">Structure</button>
+          <button class="ats-tab" onclick="switchATSTab('tips',this)">Tips</button>
+        </div>
+        <div class="ats-tab-content" id="atsTabContent"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== EXPORT MODAL ======================== -->
+<div class="modal-overlay" id="exportModal">
+  <div class="modal export-modal">
+    <div class="modal-header">
+      <h2><i class="fas fa-download"></i> Export Resume</h2>
+      <button class="modal-close" onclick="closeModal('exportModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="export-options">
+        <div class="export-option" onclick="exportPDF()">
+          <div class="export-icon pdf"><i class="fas fa-file-pdf"></i></div>
+          <h4>Download PDF</h4>
+          <p>Best for emailing and ATS upload. Pixel-perfect.</p>
+          <button class="btn btn-primary">Download PDF <i class="fas fa-download"></i></button>
+        </div>
+        <div class="export-option" onclick="exportPrint()">
+          <div class="export-icon print"><i class="fas fa-print"></i></div>
+          <h4>Print Resume</h4>
+          <p>Open the print dialog for physical printing.</p>
+          <button class="btn btn-outline">Open Print <i class="fas fa-print"></i></button>
+        </div>
+        <div class="export-option" onclick="copyShareableLink()">
+          <div class="export-icon link"><i class="fas fa-link"></i></div>
+          <h4>Copy Share Link</h4>
+          <p>Get a link to share your resume online (coming soon).</p>
+          <button class="btn btn-outline">Copy Link <i class="fas fa-copy"></i></button>
+        </div>
+      </div>
+      <div class="export-settings">
+        <h4>Export Settings</h4>
+        <div class="form-grid two-col">
+          <div class="form-group">
+            <label>Paper Size</label>
+            <select class="form-input" id="paperSize">
+              <option value="a4">A4 (International)</option>
+              <option value="letter">Letter (US)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Filename</label>
+            <input type="text" class="form-input" id="exportFilename" value="My_Resume" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== ADD SECTION MODAL ======================== -->
+<div class="modal-overlay" id="addSectionModal">
+  <div class="modal add-section-modal">
+    <div class="modal-header">
+      <h2><i class="fas fa-plus"></i> Add Section</h2>
+      <button class="modal-close" onclick="closeModal('addSectionModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="add-section-options">
+        <div class="as-option" onclick="addCustomSection('references')"><i class="fas fa-user-friends"></i> References</div>
+        <div class="as-option" onclick="addCustomSection('publications')"><i class="fas fa-book"></i> Publications</div>
+        <div class="as-option" onclick="addCustomSection('interests')"><i class="fas fa-heart"></i> Interests & Hobbies</div>
+        <div class="as-option" onclick="addCustomSection('custom')"><i class="fas fa-plus"></i> Custom Section</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== AI GENERATE MODAL ======================== -->
+<div class="modal-overlay" id="aiModal">
+  <div class="modal ai-modal">
+    <div class="modal-header">
+      <h2><i class="fas fa-magic"></i> AI Resume Generator</h2>
+      <button class="modal-close" onclick="closeModal('aiModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="ai-tabs">
+        <button class="ai-tab active" onclick="switchAITab('summary',this)"><i class="fas fa-align-left"></i> Summary</button>
+        <button class="ai-tab" onclick="switchAITab('bullets',this)"><i class="fas fa-list-ul"></i> Job Bullets</button>
+        <button class="ai-tab" onclick="switchAITab('skills',this)"><i class="fas fa-code"></i> Skills</button>
+        <button class="ai-tab" onclick="switchAITab('rewrite',this)"><i class="fas fa-pen-fancy"></i> Rewrite</button>
+        <button class="ai-tab" onclick="switchAITab('full',this)"><i class="fas fa-magic"></i> Full Resume</button>
+        <button class="ai-tab" onclick="switchAITab('interview',this)"><i class="fas fa-comments"></i> Interview Prep</button>
+      </div>
+
+      <!-- SUMMARY TAB -->
+      <div class="ai-panel" id="aiPanel-summary">
+        <div class="ai-panel-header"><h4>Generate Professional Summary</h4><p>Fill your job title & career level — AI writes a targeted summary for you.</p></div>
+        <div class="form-grid two-col">
+          <div class="form-group"><label>Job Title</label>
+            <input type="text" class="form-input" id="aiJobTitle" placeholder="e.g. Product Manager"/></div>
+          <div class="form-group"><label>Years of Experience</label>
+            <select class="form-input" id="aiYearsExp">
+              <option value="0">Fresh Graduate / Student</option>
+              <option value="1">1–2 years</option>
+              <option value="3" selected>3–5 years</option>
+              <option value="6">6–9 years</option>
+              <option value="10">10+ years / Senior</option>
+            </select></div>
+        </div>
+        <div class="form-group"><label>Target Company Type</label>
+          <select class="form-input" id="aiCompanyType">
+            <option value="startup">Startup / Scale-up</option>
+            <option value="enterprise" selected>Enterprise / Corporate</option>
+            <option value="agency">Agency / Consulting</option>
+            <option value="nonprofit">Non-profit / Government</option>
+            <option value="remote">Remote-first Company</option>
+          </select></div>
+        <div class="form-group"><label>Key Strengths / Skills (optional)</label>
+          <input type="text" class="form-input" id="aiStrengths" placeholder="e.g. Python, leadership, data analysis"/></div>
+        <button class="btn btn-primary ai-generate-btn" onclick="aiGenerateSummary()">
+          <i class="fas fa-magic"></i> Generate Summary
+        </button>
+        <div class="ai-output hidden" id="aiSummaryOutput">
+          <div class="ai-output-header"><span><i class="fas fa-robot"></i> AI Generated</span><button class="btn btn-sm btn-outline" onclick="aiApply('summary')">Apply to Resume</button></div>
+          <div class="ai-output-text" id="aiSummaryText"></div>
+          <div class="ai-output-variants" id="aiSummaryVariants"></div>
+        </div>
+      </div>
+
+      <!-- BULLETS TAB -->
+      <div class="ai-panel hidden" id="aiPanel-bullets">
+        <div class="ai-panel-header"><h4>Generate Achievement Bullets</h4><p>Enter a job role and get powerful, quantified bullet points.</p></div>
+        <div class="form-grid two-col">
+          <div class="form-group"><label>Job Title / Role</label>
+            <input type="text" class="form-input" id="aiBulletRole" placeholder="e.g. Software Engineer"/></div>
+          <div class="form-group"><label>Industry</label>
+            <select class="form-input" id="aiBulletIndustry">
+              <option value="tech">Technology / Software</option>
+              <option value="finance">Finance / Banking</option>
+              <option value="healthcare">Healthcare</option>
+              <option value="marketing">Marketing / Sales</option>
+              <option value="education">Education</option>
+              <option value="engineering">Engineering / Manufacturing</option>
+              <option value="consulting">Consulting</option>
+              <option value="design">Design / Creative</option>
+            </select></div>
+        </div>
+        <div class="form-group"><label>Key Responsibilities (brief)</label>
+          <textarea class="form-input" rows="3" id="aiBulletContext" placeholder="e.g. Built APIs, managed a team, optimized database queries"></textarea></div>
+        <button class="btn btn-primary ai-generate-btn" onclick="aiGenerateBullets()">
+          <i class="fas fa-magic"></i> Generate Bullets
+        </button>
+        <div class="ai-output hidden" id="aiBulletsOutput">
+          <div class="ai-output-header"><span><i class="fas fa-robot"></i> AI Generated</span><button class="btn btn-sm btn-outline" onclick="aiApplyBullets()">Add to Latest Experience</button></div>
+          <div class="ai-bullets-list" id="aiBulletsList"></div>
+        </div>
+      </div>
+
+      <!-- SKILLS TAB -->
+      <div class="ai-panel hidden" id="aiPanel-skills">
+        <div class="ai-panel-header"><h4>Generate Skills from Job Title</h4><p>Enter your role and get a complete industry-relevant skill set.</p></div>
+        <div class="form-grid two-col">
+          <div class="form-group"><label>Job Title</label>
+            <input type="text" class="form-input" id="aiSkillRole" placeholder="e.g. Data Scientist"/></div>
+          <div class="form-group"><label>Skill Type</label>
+            <select class="form-input" id="aiSkillType">
+              <option value="all">All Skills</option>
+              <option value="tech">Technical Only</option>
+              <option value="soft">Soft Skills Only</option>
+              <option value="tools">Tools & Platforms</option>
+            </select></div>
+        </div>
+        <button class="btn btn-primary ai-generate-btn" onclick="aiGenerateSkills()">
+          <i class="fas fa-magic"></i> Generate Skills
+        </button>
+        <div class="ai-output hidden" id="aiSkillsOutput">
+          <div class="ai-output-header"><span><i class="fas fa-robot"></i> Suggested Skills</span><button class="btn btn-sm btn-outline" onclick="aiApplySkills()">Add All to Resume</button></div>
+          <div class="ai-skills-grid" id="aiSkillsGrid"></div>
+        </div>
+      </div>
+
+      <!-- REWRITE TAB -->
+      <div class="ai-panel hidden" id="aiPanel-rewrite">
+        <div class="ai-panel-header"><h4>Rewrite & Strengthen Text</h4><p>Paste weak bullets or a bland summary — AI rewrites them to be impactful.</p></div>
+        <div class="form-group"><label>Paste Your Text</label>
+          <textarea class="form-input" rows="5" id="aiRewriteInput" placeholder="e.g. Helped with the website project and worked on some database stuff"></textarea></div>
+        <div class="form-group"><label>Rewrite Goal</label>
+          <select class="form-input" id="aiRewriteGoal">
+            <option value="stronger">Make it stronger & more impactful</option>
+            <option value="quantify">Add metrics & quantify achievements</option>
+            <option value="concise">Make it more concise</option>
+            <option value="ats">Optimize for ATS keywords</option>
+            <option value="formal">Make it more professional / formal</option>
+          </select></div>
+        <button class="btn btn-primary ai-generate-btn" onclick="aiRewrite()">
+          <i class="fas fa-magic"></i> Rewrite Now
+        </button>
+        <div class="ai-output hidden" id="aiRewriteOutput">
+          <div class="ai-output-header"><span><i class="fas fa-robot"></i> Rewritten Version</span><button class="btn btn-sm btn-outline" onclick="aiCopyRewrite()">Copy to Clipboard</button></div>
+          <div class="ai-output-text" id="aiRewriteText"></div>
+        </div>
+      </div>
+
+      <!-- FULL RESUME TAB -->
+      <div class="ai-panel hidden" id="aiPanel-full">
+        <div class="ai-panel-header"><h4>Generate Full Resume Content</h4><p>Fill in the basics below — AI populates your entire resume instantly.</p></div>
+        <div class="form-grid two-col">
+          <div class="form-group"><label>Your Name</label>
+            <input type="text" class="form-input" id="aiFullName" placeholder="John Doe"/></div>
+          <div class="form-group"><label>Target Job Title</label>
+            <input type="text" class="form-input" id="aiFullJobTitle" placeholder="Senior Product Manager"/></div>
+        </div>
+        <div class="form-grid two-col">
+          <div class="form-group"><label>Years of Experience</label>
+            <select class="form-input" id="aiFullYears">
+              <option value="0">Fresh Graduate</option>
+              <option value="2">1–3 years</option>
+              <option value="5" selected>4–6 years</option>
+              <option value="8">7–10 years</option>
+              <option value="15">10+ years</option>
+            </select></div>
+          <div class="form-group"><label>Industry / Domain</label>
+            <select class="form-input" id="aiFullIndustry">
+              <option value="tech">Technology</option>
+              <option value="finance">Finance</option>
+              <option value="healthcare">Healthcare</option>
+              <option value="marketing">Marketing</option>
+              <option value="education">Education</option>
+              <option value="engineering">Engineering</option>
+              <option value="consulting">Consulting</option>
+            </select></div>
+        </div>
+        <div class="form-group"><label>Top Skills (comma separated)</label>
+          <input type="text" class="form-input" id="aiFullSkills" placeholder="Python, Machine Learning, AWS, Agile"/></div>
+        <button class="btn btn-primary ai-generate-btn" onclick="aiGenerateFull()">
+          <i class="fas fa-magic"></i> <span id="aiFullBtnText">Generate Full Resume</span>
+        </button>
+        <div class="ai-full-progress hidden" id="aiFullProgress">
+          <div class="ai-progress-bar"><div class="ai-progress-fill" id="aiProgressFill"></div></div>
+          <div class="ai-progress-steps" id="aiProgressSteps">Initializing...</div>
+        </div>
+        <div class="ai-output hidden" id="aiFullOutput">
+          <div class="ai-output-header"><span><i class="fas fa-check-circle" style="color:var(--success)"></i> Resume Generated!</span><button class="btn btn-sm btn-primary" onclick="aiApplyFull()">Apply to Builder</button></div>
+          <div class="ai-full-preview" id="aiFullPreview"></div>
+        </div>
+      </div>
+
+      <!-- INTERVIEW PREP TAB -->
+      <div class="ai-panel hidden" id="aiPanel-interview">
+        <div class="ai-panel-header"><h4>Interview Prep Questions</h4><p>Generate tailored interview questions based on your resume and target role, with STAR-method prompts.</p></div>
+        <div class="form-grid two-col">
+          <div class="form-group"><label>Target Role</label>
+            <input type="text" class="form-input" id="aiInterviewRole" placeholder="e.g. Senior Product Manager"/></div>
+          <div class="form-group"><label>Interview Type</label>
+            <select class="form-input" id="aiInterviewType">
+              <option value="behavioral">Behavioral (STAR method)</option>
+              <option value="technical">Technical / Skills-based</option>
+              <option value="mixed" selected>Mixed (Behavioral + Technical)</option>
+              <option value="leadership">Leadership & Management</option>
+              <option value="culture">Culture Fit & Motivation</option>
+            </select></div>
+        </div>
+        <div class="form-group"><label>Difficulty Level</label>
+          <select class="form-input" id="aiInterviewLevel">
+            <option value="junior">Junior / Entry Level</option>
+            <option value="mid" selected>Mid Level</option>
+            <option value="senior">Senior Level</option>
+            <option value="executive">Director / Executive</option>
+          </select></div>
+        <button class="btn btn-primary ai-generate-btn" onclick="aiGenerateInterview()">
+          <i class="fas fa-comments"></i> Generate Questions & Answers
+        </button>
+        <div class="ai-output hidden" id="aiInterviewOutput">
+          <div class="ai-output-header">
+            <span><i class="fas fa-robot"></i> Interview Questions</span>
+            <button class="btn btn-sm btn-outline" onclick="aiExportInterview()">Export Q&amp;A</button>
+          </div>
+          <div class="ai-interview-list" id="aiInterviewList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== IMPORT MODAL ======================== -->
+<div class="modal-overlay" id="importModal">
+  <div class="modal import-modal">
+    <div class="modal-header">
+      <h2><i class="fas fa-cloud-download-alt"></i> Auto Import</h2>
+      <button class="modal-close" onclick="closeModal('importModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="import-tabs">
+        <button class="import-tab active" onclick="switchImportTab('paste',this)"><i class="fas fa-paste"></i> Paste Resume</button>
+        <button class="import-tab" onclick="switchImportTab('linkedin',this)"><i class="fab fa-linkedin"></i> LinkedIn</button>
+        <button class="import-tab" onclick="switchImportTab('github',this)"><i class="fab fa-github"></i> GitHub</button>
+        <button class="import-tab" onclick="switchImportTab('json',this)"><i class="fas fa-file-code"></i> JSON / Data</button>
+      </div>
+
+      <!-- PASTE RESUME -->
+      <div class="import-panel" id="importPanel-paste">
+        <div class="import-panel-header"><h4>Paste Your Existing Resume</h4><p>Paste plain text from your old resume — we'll auto-detect and fill all sections.</p></div>
+        <div class="form-group">
+          <textarea class="form-input" rows="12" id="importPasteText" placeholder="Paste your resume text here...
+
+John Doe\njohn@email.com | (555) 123-4567 | New York, NY\n\nSoftware Engineer with 5 years of experience...\n
+Work Experience\nSenior Engineer — Google (2022–Present)\n• Led development of..."></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="importFromPaste()">
+          <i class="fas fa-magic"></i> Auto-Parse & Fill
+        </button>
+        <div class="import-result hidden" id="importPasteResult"></div>
+      </div>
+
+      <!-- LINKEDIN -->
+      <div class="import-panel hidden" id="importPanel-linkedin">
+        <div class="import-panel-header"><h4>Import from LinkedIn</h4><p>Enter your LinkedIn profile URL to auto-fetch your professional details.</p></div>
+        <div class="linkedin-icon-big"><i class="fab fa-linkedin"></i></div>
+        <div class="form-group">
+          <label>LinkedIn Profile URL</label>
+          <input type="url" class="form-input" id="linkedinUrl" placeholder="https://linkedin.com/in/yourname"/>
+        </div>
+        <button class="btn btn-primary" onclick="importFromLinkedIn()">
+          <i class="fab fa-linkedin"></i> Fetch Profile Data
+        </button>
+        <div class="import-result hidden" id="linkedinResult"></div>
+        <div class="import-note"><i class="fas fa-info-circle"></i> Due to LinkedIn privacy policies, we simulate intelligent profile fill. For best results, export your LinkedIn data as PDF and use the Paste Resume tab.</div>
+      </div>
+
+      <!-- GITHUB -->
+      <div class="import-panel hidden" id="importPanel-github">
+        <div class="import-panel-header"><h4>Auto-fetch from GitHub</h4><p>Enter your GitHub username — we'll fetch your public repos and fill the Projects section.</p></div>
+        <div class="github-icon-big"><i class="fab fa-github"></i></div>
+        <div class="form-group">
+          <label>GitHub Username</label>
+          <input type="text" class="form-input" id="githubUsername" placeholder="e.g. torvalds"/>
+        </div>
+        <button class="btn btn-primary" onclick="importFromGitHub()">
+          <i class="fab fa-github"></i> Fetch GitHub Repos
+        </button>
+        <div class="import-loading hidden" id="githubLoading">
+          <div class="fetch-spinner"><i class="fas fa-spinner fa-spin"></i></div>
+          <span>Fetching public repositories from GitHub API...</span>
+        </div>
+        <div class="import-result hidden" id="githubResult"></div>
+      </div>
+
+      <!-- JSON -->
+      <div class="import-panel hidden" id="importPanel-json">
+        <div class="import-panel-header"><h4>Import from JSON / Resume Data</h4><p>Paste a JSON resume (JSON Resume standard) or exported data to instantly populate all fields.</p></div>
+        <div class="form-group">
+          <label>JSON Data <span style="font-weight:400;color:var(--text-muted)">(JSON Resume format supported)</span></label>
+          <textarea class="form-input" rows="10" id="importJsonText" placeholder='{&#10;  "basics": {&#10;    "name": "John Doe",&#10;    "email": "john@email.com",&#10;    "phone": "+1 555 123 4567",&#10;    "summary": "Software engineer..."&#10;  },&#10;  "work": [{...}],&#10;  "education": [{...}],&#10;  "skills": [{...}]&#10;}'></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="importFromJSON()">
+          <i class="fas fa-file-import"></i> Import JSON
+        </button>
+        <div class="import-result hidden" id="jsonResult"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== COVER LETTER MODAL ======================== -->
+<div class="modal-overlay" id="coverLetterModal">
+  <div class="modal coverletter-modal">
+    <div class="modal-header">
+      <h2><i class="fas fa-envelope-open-text"></i> Cover Letter Generator</h2>
+      <button class="modal-close" onclick="closeModal('coverLetterModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="cl-layout">
+        <div class="cl-form-panel">
+          <h4 style="margin-bottom:14px;font-size:.95rem;color:var(--text-heading)">Job Details</h4>
+          <div class="form-grid two-col">
+            <div class="form-group"><label>Company Name *</label>
+              <input type="text" class="form-input" id="clCompany" placeholder="Google" oninput="previewCoverLetter()"/></div>
+            <div class="form-group"><label>Hiring Manager</label>
+              <input type="text" class="form-input" id="clManager" placeholder="Hiring Team" oninput="previewCoverLetter()"/></div>
+          </div>
+          <div class="form-group"><label>Job Title *</label>
+            <input type="text" class="form-input" id="clJobTitle" placeholder="Senior Software Engineer" oninput="previewCoverLetter()"/></div>
+          <div class="form-group"><label>What excites you about this role? (optional)</label>
+            <textarea class="form-input" rows="3" id="clJobHighlights" placeholder="e.g. Building AI-powered products, leading engineering teams, working on open-source..." oninput="previewCoverLetter()"></textarea></div>
+          <div class="form-grid two-col">
+            <div class="form-group"><label>Tone</label>
+              <select class="form-input" id="clTone" onchange="previewCoverLetter()">
+                <option value="professional">Professional & Formal</option>
+                <option value="confident">Confident & Direct</option>
+                <option value="enthusiastic">Enthusiastic & Warm</option>
+                <option value="creative">Creative & Personable</option>
+              </select></div>
+            <div class="form-group"><label>Length</label>
+              <select class="form-input" id="clLength" onchange="previewCoverLetter()">
+                <option value="short">Short (2 paragraphs)</option>
+                <option value="medium" selected>Medium (3 paragraphs)</option>
+                <option value="long">Full (4 paragraphs)</option>
+              </select></div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;margin-top:8px;background:linear-gradient(135deg,#16a34a,#22c55e);border:none" onclick="generateCoverLetter()">
+            <i class="fas fa-magic"></i> Generate Cover Letter
+          </button>
+        </div>
+        <div class="cl-preview-panel">
+          <div class="cl-preview-toolbar">
+            <span class="cl-preview-label"><i class="fas fa-eye"></i> Live Preview</span>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-sm btn-outline" onclick="copyCoverLetter()"><i class="fas fa-copy"></i> Copy</button>
+              <button class="btn btn-sm btn-outline" onclick="exportCoverLetterPDF()"><i class="fas fa-file-pdf"></i> PDF</button>
+            </div>
+          </div>
+          <div class="cl-preview-doc" id="clPreviewDoc">
+            <div class="cl-placeholder"><i class="fas fa-envelope-open-text"></i><p>Fill in the details on the left — your cover letter will appear here instantly.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== ANALYTICS MODAL ======================== -->
+<div class="modal-overlay" id="analyticsModal">
+  <div class="modal analytics-modal">
+    <div class="modal-header">
+      <h2><i class="fas fa-chart-bar"></i> Resume Analytics</h2>
+      <button class="modal-close" onclick="closeModal('analyticsModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="analyticsBody">
+      <div style="text-align:center;padding:40px;color:var(--text-muted)"><i class="fas fa-spinner fa-spin" style="font-size:2rem"></i></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== RESUME SLOTS MODAL ======================== -->
+<div class="modal-overlay" id="slotsModal">
+  <div class="modal slots-modal">
+    <div class="modal-header">
+      <h2><i class="fas fa-layer-group"></i> My Resumes</h2>
+      <button class="modal-close" onclick="closeModal('slotsModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="slots-header">
+        <p>Save up to <b>5 resume versions</b> and switch between them instantly. Each version is saved separately.</p>
+        <button class="btn btn-primary" onclick="saveToNewSlot()"><i class="fas fa-plus"></i> Save Current as New Version</button>
+      </div>
+      <div class="slots-list" id="slotsList">
+        <!-- Rendered by slots.js -->
+      </div>
+      <div class="slots-tip"><i class="fas fa-info-circle"></i> Tip: Use versions for different job types — e.g. "Tech Role", "Startup Role", "Senior Application".</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== PRINT AREA ======================== -->
+<div id="printArea" class="print-only">
+  <!-- Populated on export -->
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/ats.js"></script>
+<script src="js/export.js"></script>
+<script src="js/onboarding.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/import.js"></script>
+<script src="js/coverletter.js"></script>
+<script src="js/slots.js"></script>
+<script src="js/analytics.js"></script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+/* =============================================
+   ResumeATS Pro — Resume Template Themes (themes.css)
+   ============================================= */
+
+/* ====== BASE RESUME STYLES ====== */
+.resume-paper {
+  font-family: 'Inter', sans-serif;
+  padding: 48px;
+  font-size: 13px;
+  color: #1a1a2e;
+  line-height: 1.5;
+}
+.resume-paper * { box-sizing: border-box; }
+
+/* Contact Row */
+.resume-contact { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11.5px; color: #555; }
+.resume-contact a { color: inherit; text-decoration: none; }
+.resume-contact span { display: flex; align-items: center; gap: 4px; }
+.resume-contact i { font-size: 10px; }
+
+/* Section */
+.resume-section { margin-bottom: 22px; }
+.resume-section:last-child { margin-bottom: 0; }
+
+/* Section Title */
+.resume-section-title {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.12em; margin-bottom: 10px; padding-bottom: 5px;
+}
+
+/* Entry */
+.resume-entry { margin-bottom: 14px; }
+.resume-entry:last-child { margin-bottom: 0; }
+.resume-entry-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 3px; }
+.resume-entry-title { font-weight: 700; font-size: 13px; }
+.resume-entry-date { font-size: 11.5px; color: #777; white-space: nowrap; margin-left: 12px; flex-shrink: 0; }
+.resume-entry-subtitle { font-size: 12px; color: #555; margin-bottom: 5px; font-style: italic; }
+.resume-entry-bullets { margin: 0; padding: 0; list-style: none; }
+.resume-entry-bullets li { padding-left: 14px; position: relative; font-size: 12.5px; color: #333; margin-bottom: 3px; line-height: 1.6; }
+.resume-entry-bullets li::before { content: '•'; position: absolute; left: 0; }
+
+/* Skills */
+.resume-skills-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.resume-skill-tag { padding: 3px 10px; border-radius: 3px; font-size: 11.5px; font-weight: 600; }
+
+/* Summary */
+.resume-summary { font-size: 12.5px; color: #444; line-height: 1.7; }
+
+/* ===================================================
+   THEME 1: MODERN
+   =================================================== */
+.theme-modern .resume-paper {
+  font-family: 'Inter', sans-serif;
+}
+.theme-modern .resume-header { margin-bottom: 24px; }
+.theme-modern .resume-name { font-size: 28px; font-weight: 800; color: var(--resume-accent, #2563eb); letter-spacing: -0.5px; margin-bottom: 2px; }
+.theme-modern .resume-job-title { font-size: 14px; font-weight: 500; color: #555; margin-bottom: 10px; }
+.theme-modern .resume-contact { border-left: 3px solid var(--resume-accent, #2563eb); padding-left: 12px; }
+.theme-modern .resume-section-title { color: var(--resume-accent, #2563eb); border-bottom: 2px solid var(--resume-accent, #2563eb); }
+.theme-modern .resume-skill-tag { background: #eff6ff; color: var(--resume-accent, #2563eb); }
+.theme-modern .resume-entry-title { color: #0f172a; }
+
+/* ===================================================
+   THEME 2: PROFESSIONAL
+   =================================================== */
+.theme-professional .resume-paper { padding: 0; }
+.theme-professional .resume-header { background: var(--resume-accent, #2563eb); color: #fff; padding: 36px 48px 28px; margin-bottom: 0; }
+.theme-professional .resume-name { font-size: 26px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+.theme-professional .resume-job-title { font-size: 14px; color: rgba(255,255,255,0.8); margin-bottom: 14px; font-weight: 400; }
+.theme-professional .resume-contact { color: rgba(255,255,255,0.85); }
+.theme-professional .resume-contact i { color: rgba(255,255,255,0.6); }
+.theme-professional .resume-body { padding: 32px 48px; }
+.theme-professional .resume-section-title { color: var(--resume-accent, #2563eb); border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+.theme-professional .resume-entry-title { color: #0f172a; }
+.theme-professional .resume-skill-tag { background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0; }
+
+/* ===================================================
+   THEME 3: MINIMAL
+   =================================================== */
+.theme-minimal .resume-paper { font-family: 'Merriweather', Georgia, serif; }
+.theme-minimal .resume-header { border-bottom: 1px solid #000; padding-bottom: 16px; margin-bottom: 24px; }
+.theme-minimal .resume-name { font-size: 22px; font-weight: 700; color: #000; letter-spacing: 0.02em; text-transform: uppercase; margin-bottom: 4px; }
+.theme-minimal .resume-job-title { font-size: 12px; color: #666; font-style: italic; margin-bottom: 8px; }
+.theme-minimal .resume-contact { font-family: 'Inter', sans-serif; font-size: 11px; }
+.theme-minimal .resume-section-title { color: #000; font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.2em; border-bottom: 1px solid #000; }
+.theme-minimal .resume-entry-title { font-weight: 700; color: #000; font-family: 'Inter', sans-serif; }
+.theme-minimal .resume-entry-subtitle, .theme-minimal .resume-entry-date, .theme-minimal .resume-summary { font-family: 'Inter', sans-serif; }
+.theme-minimal .resume-skill-tag { background: transparent; border: 1px solid #999; color: #333; font-family: 'Inter', sans-serif; }
+.theme-minimal .resume-entry-bullets li { font-family: 'Inter', sans-serif; }
+
+/* ===================================================
+   THEME 4: EXECUTIVE
+   =================================================== */
+.theme-executive .resume-paper { padding: 0; }
+.theme-executive .resume-header { background: #0f172a; color: #fff; padding: 40px 48px; }
+.theme-executive .resume-name { font-size: 30px; font-weight: 900; color: #fff; letter-spacing: -0.5px; margin-bottom: 6px; }
+.theme-executive .resume-job-title { font-size: 14px; color: rgba(255,255,255,0.7); font-weight: 400; margin-bottom: 16px; letter-spacing: 0.08em; text-transform: uppercase; }
+.theme-executive .resume-contact { color: rgba(255,255,255,0.75); border-top: 1px solid rgba(255,255,255,0.15); padding-top: 14px; }
+.theme-executive .resume-body { padding: 36px 48px; }
+.theme-executive .resume-section-title { color: #0f172a; border-bottom: 3px solid var(--resume-accent, #2563eb); font-size: 12px; }
+.theme-executive .resume-entry-title { font-size: 14px; font-weight: 700; color: #0f172a; }
+.theme-executive .resume-skill-tag { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; font-weight: 700; }
+
+/* ===================================================
+   THEME 5: CREATIVE (Sidebar)
+   NOTE: Labels as "Partial ATS" due to sidebar column
+   =================================================== */
+.theme-creative .resume-paper { padding: 0; display: flex; }
+.theme-creative .resume-sidebar { width: 220px; flex-shrink: 0; background: var(--resume-accent, #2563eb); padding: 36px 24px; min-height: 1123px; }
+.theme-creative .resume-sidebar .resume-name { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+.theme-creative .resume-sidebar .resume-job-title { font-size: 11px; color: rgba(255,255,255,0.75); margin-bottom: 20px; }
+.theme-creative .resume-sidebar .resume-avatar { width: 80px; height: 80px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: rgba(255,255,255,0.6); margin: 0 auto 20px; }
+.theme-creative .resume-sidebar .sidebar-section-title { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(255,255,255,0.6); margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.2); }
+.theme-creative .resume-sidebar .sidebar-contact { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.theme-creative .resume-sidebar .sidebar-contact span { display: flex; align-items: flex-start; gap: 8px; color: rgba(255,255,255,0.85); font-size: 11px; word-break: break-all; }
+.theme-creative .resume-sidebar .sidebar-contact i { color: rgba(255,255,255,0.6); margin-top: 2px; font-size: 10px; flex-shrink: 0; }
+.theme-creative .sidebar-skills { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 20px; }
+.theme-creative .sidebar-skill-tag { background: rgba(255,255,255,0.2); color: #fff; padding: 3px 8px; border-radius: 3px; font-size: 10.5px; font-weight: 600; }
+.theme-creative .resume-main { flex: 1; padding: 40px 36px; }
+.theme-creative .resume-section-title { color: var(--resume-accent, #2563eb); border-bottom: 2px solid var(--resume-accent, #2563eb); font-size: 11px; }
+.theme-creative .resume-entry-title { font-weight: 700; color: #0f172a; }
+
+/* ====== ACCENT COLOR CSS VAR ====== */
+.resume-paper { --resume-accent: #2563eb; }
+
+/* ====== FONT SIZE VARIANTS ====== */
+.resume-font-small { font-size: 11.5px; }
+.resume-font-small .resume-section-title { font-size: 10px; }
+.resume-font-medium { font-size: 13px; }
+.resume-font-large { font-size: 14.5px; }
+.resume-font-large .resume-name { font-size: 30px !important; }
+
+/* Print CSS */
+@media print {
+  .resume-paper {
+    width: 210mm;
+    padding: 20mm 18mm;
+    box-shadow: none;
+    font-size: 12px;
+  }
+  .resume-paper * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .theme-professional .resume-header,
+  .theme-executive .resume-header,
+  .theme-creative .resume-sidebar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ============================= CLASSIC THEME ============================= */
+.theme-classic .resume-paper {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  color: #1a1a1a;
+}
+.theme-classic .resume-name {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #1a1a1a;
+  text-align: center;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-bottom: 2px solid #1a1a1a;
+  padding-bottom: 6px;
+  margin-bottom: 4px;
+}
+.theme-classic .resume-title {
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #444;
+  margin-bottom: 8px;
+}
+.theme-classic .contact-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  font-size: 12px;
+  color: #333;
+  border-top: 1px solid #aaa;
+  border-bottom: 1px solid #aaa;
+  padding: 5px 0;
+  margin-bottom: 16px;
+}
+.theme-classic .section-title {
+  font-family: 'Georgia', serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #1a1a1a;
+  border-bottom: 1.5px solid #1a1a1a;
+  padding-bottom: 2px;
+  margin: 14px 0 8px;
+}
+.theme-classic .exp-title { font-weight: 700; font-size: 13px; }
+.theme-classic .exp-company { font-style: italic; font-size: 12px; color: #333; }
+.theme-classic .exp-date { font-size: 11px; color: #555; float: right; }
+.theme-classic .exp-bullets li { font-size: 12px; line-height: 1.6; }
+.theme-classic .skill-tag {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 12px;
+  color: #1a1a1a;
+}
+.theme-classic .skill-tag::after { content: ' •'; color: #aaa; }
+.theme-classic .skill-tag:last-child::after { content: ''; }
+
+/* ============================= TECH DARK THEME ============================= */
+.theme-tech .resume-paper {
+  background: #0d1117;
+  color: #c9d1d9;
+  font-family: 'Courier New', 'Fira Code', monospace;
+  border: 1px solid #30363d;
+}
+.theme-tech .resume-name {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--resume-accent, #58a6ff);
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+.theme-tech .resume-name::before { content: '> '; color: #6e7681; }
+.theme-tech .resume-title {
+  font-size: 13px;
+  color: #8b949e;
+  margin-bottom: 8px;
+}
+.theme-tech .contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+  color: #8b949e;
+  border-bottom: 1px solid #30363d;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+.theme-tech .contact-item i { color: var(--resume-accent, #58a6ff); }
+.theme-tech .section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--resume-accent, #58a6ff);
+  border-left: 3px solid var(--resume-accent, #58a6ff);
+  padding-left: 8px;
+  margin: 14px 0 8px;
+}
+.theme-tech .summary-text { font-size: 12px; color: #8b949e; line-height: 1.6; }
+.theme-tech .exp-item { 
+  border-left: 2px solid #21262d; 
+  padding-left: 12px; 
+  margin-bottom: 14px;
+}
+.theme-tech .exp-title { font-size: 13px; color: #c9d1d9; font-weight: 700; }
+.theme-tech .exp-company { font-size: 12px; color: var(--resume-accent, #58a6ff); }
+.theme-tech .exp-date { font-size: 11px; color: #6e7681; }
+.theme-tech .exp-bullets li { font-size: 12px; color: #c9d1d9; line-height: 1.6; }
+.theme-tech .exp-bullets li::marker { color: var(--resume-accent, #58a6ff); }
+.theme-tech .skill-tag {
+  background: #161b22;
+  border: 1px solid #30363d;
+  color: var(--resume-accent, #58a6ff);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-family: monospace;
+}
+.theme-tech .edu-degree { font-size: 13px; color: #c9d1d9; font-weight: 700; }
+.theme-tech .edu-school { font-size: 12px; color: var(--resume-accent, #58a6ff); }
+.theme-tech .edu-date { font-size: 11px; color: #6e7681; }
+
+/* ============================= ACADEMIC THEME ============================= */
+.theme-academic .resume-paper {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+  color: #1a1a1a;
+}
+.theme-academic .resume-name {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a1a1a;
+  text-align: center;
+  margin-bottom: 2px;
+}
+.theme-academic .resume-title {
+  text-align: center;
+  font-size: 13px;
+  font-style: italic;
+  color: #555;
+  margin-bottom: 8px;
+}
+.theme-academic .contact-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  font-size: 12px;
+  color: #333;
+  border-top: 1px double #1a1a1a;
+  border-bottom: 1px double #1a1a1a;
+  padding: 5px 0;
+  margin-bottom: 16px;
+}
+.theme-academic .section-title {
+  font-size: 14px;
+  font-weight: 700;
+  font-variant: small-caps;
+  letter-spacing: 1px;
+  color: var(--resume-accent, #1a3a5c);
+  border-bottom: 2px solid var(--resume-accent, #1a3a5c);
+  padding-bottom: 2px;
+  margin: 16px 0 8px;
+}
+.theme-academic .exp-title { font-weight: 700; font-size: 13px; }
+.theme-academic .exp-company { font-style: italic; font-size: 12px; }
+.theme-academic .exp-date { font-size: 11px; color: #666; }
+.theme-academic .exp-bullets li { font-size: 12px; line-height: 1.7; }
+.theme-academic .skill-tag {
+  background: none;
+  border: none;
+  padding: 0 6px 0 0;
+  font-size: 12px;
+  color: #1a1a1a;
+}
+.theme-academic .project-item { margin-bottom: 12px; }
+.theme-academic .project-name { font-weight: 700; font-size: 13px; }
+.theme-academic .project-desc { font-size: 12px; line-height: 1.6; }
+
+/* ============================= WIZARD MINI PREVIEWS ======================== */
+.classic-mini {
+  background: #fff;
+  border: 1px solid #ccc;
+  position: relative;
+  overflow: hidden;
+}
+.classic-mini::before {
+  content: '';
+  position: absolute;
+  top: 12px; left: 10%; right: 10%;
+  height: 3px;
+  background: #1a1a1a;
+}
+.classic-mini::after {
+  content: '';
+  position: absolute;
+  top: 22px; left: 10%; right: 10%;
+  height: 2px;
+  background: #999;
+  box-shadow: 0 8px 0 #ddd, 0 16px 0 #ddd, 0 24px 0 #ddd, 0 32px 0 #ddd;
+}
+.tech-mini {
+  background: #0d1117;
+  border: 1px solid #30363d;
+}
+.tech-mini::before {
+  content: '';
+  position: absolute;
+  top: 10px; left: 8px;
+  width: 40%;
+  height: 4px;
+  background: #58a6ff;
+  border-radius: 2px;
+}
+.tech-mini::after {
+  content: '';
+  position: absolute;
+  top: 22px; left: 8px; right: 8px;
+  height: 2px;
+  background: #21262d;
+  box-shadow: 0 8px 0 #21262d, 0 16px 0 #21262d, 0 24px 0 #21262d;
+}
+.academic-mini {
+  background: #fffef8;
+  border: 1px solid #ccc;
+}
+.academic-mini::before {
+  content: '';
+  position: absolute;
+  top: 10px; left: 15%; right: 15%;
+  height: 3px;
+  background: #1a3a5c;
+}
+.academic-mini::after {
+  content: '';
+  position: absolute;
+  top: 22px; left: 10%; right: 10%;
+  height: 2px;
+  background: #ddd;
+  box-shadow: 0 7px 0 #ddd, 0 14px 0 #ddd, 0 21px 0 #ddd, 0 28px 0 #ddd;
+}
+
